@@ -1,48 +1,118 @@
-# Research Brief: Sustaining Tacit Knowledge
+# Research Brief: World-Class Tacit Thought-Process Modelling
 
 ## Definition
 
-Tacit knowledge is implicit, experience-based knowledge that is difficult to articulate, codify, or transfer through ordinary writing. It includes intuition, motor skill, judgment, pattern recognition, learned exceptions, situational awareness, and the ability to act effectively under ambiguity.
+Tacit knowledge is implicit, experience-based knowledge that is difficult to articulate, codify, or transfer through ordinary writing. It includes intuition, motor skill, judgment, pattern recognition, learned exceptions, situational awareness, stakeholder awareness, and the ability to act effectively under ambiguity.
 
-Explicit knowledge can be written as policy, procedure, diagrams, checklists, databases, or training modules. Tacit knowledge often appears as: “I just know when that machine sounds wrong,” “that customer is safe if you talk to them before procurement gets involved,” or “the official process says X, but the exception is Y when the weather changes.”
+Explicit knowledge can be written as policy, procedure, diagrams, checklists, databases, or training modules. Tacit knowledge often appears as: “I just know when that machine sounds wrong,” “the dashboard is green but the customer pattern is wrong,” or “the official process says X, but the exception is Y when these three signals appear together.”
 
-## What deep research implies for software
+## Deep product conclusion
 
-### 1. Capture context, not just instructions
+A world-class tacit knowledge tool must not simply ask experts to document what they do. It must reconstruct how they think during real episodes.
 
-The tool must ask for cues, conditions, exceptions, stakeholders, timing, failure signs, and decision rules. A normal wiki page misses the non-obvious parts.
+The core model is:
 
-### 2. Convert expertise through cycles
+1. Context: what situation was unfolding?
+2. Cues: what did the expert notice?
+3. Anomalies: what did not fit the normal pattern?
+4. Frame: when did the expert understand what kind of situation this was?
+5. Options: what paths were considered and rejected?
+6. Constraints: what made the problem hard?
+7. Mental simulation: what future did the expert rehearse before acting?
+8. Judgment-in-action: what did the expert do?
+9. Novice trap: what would a competent newcomer likely miss?
+10. Failure mode: what goes wrong when the knowledge disappears?
+11. Proof: what evidence validates the model and successor readiness?
 
-The SECI model describes knowledge conversion through socialization, externalization, combination, and internalization. A useful product must therefore support:
+## Methods translated into software
 
-- Socialization: shadowing, interviews, mentoring, communities of practice.
-- Externalization: stories, decision walkthroughs, metaphors, demonstrations, artifact capture.
-- Combination: linking captured knowledge to SOPs, systems, roles, and training paths.
-- Internalization: practice, simulations, drills, reviews, and checkbacks.
+### Cognitive Task Analysis / CTA
 
-### 3. Treat risk as a portfolio problem
+CTA reveals the cognitive work behind expert performance: perception, sensemaking, diagnosis, anticipation, coordination, and decision-making. In software, CTA is useful for incidents, architecture reviews, security response, code review, debugging, migrations, and high-stakes delivery decisions.
 
-Tacit knowledge becomes organizational risk when it is concentrated in one person, undocumented, critical to revenue/safety/compliance, and hard to replace. The app scores each asset and gives a prioritized transfer plan.
+Product implication: capture real episodes and produce thought models rather than generic SOP pages.
 
-### 4. AI should elicit, structure, and review
+### Critical Decision Method / CDM
 
-AI can generate interview prompts, cluster themes, draft summaries, identify missing cues, and create training scenarios. It should not be treated as the source of truth. Human expert validation and provenance are required.
+CDM is a structured interview method for eliciting expert knowledge from non-routine incidents. It probes cues, turning points, uncertainty, alternatives, mental simulation, and expert-novice differences.
 
-## Design decisions in this MVP
+Product implication: the app generates CDM probes so teams ask better questions: “What changed your frame?” not “Can you summarize the process?”
+
+### Naturalistic Decision Making / NDM
+
+NDM studies how experts decide in the real world under time pressure, uncertainty, incomplete information, shifting goals, and high consequences.
+
+Product implication: do not force tacit knowledge into a clean decision tree. Model evolving situation awareness and good-enough action under ambiguity.
+
+### Recognition-Primed Decision Making
+
+Experts often recognize a pattern, mentally simulate a plausible action, and act if the simulation works. This is especially relevant for operations, emergency response, customer escalations, field work, leadership judgment, and software incident management.
+
+Product implication: capture cues, frames, and mental simulation explicitly.
+
+### ShadowBox training
+
+ShadowBox training presents a scenario, asks a learner to rank options, and then compares the learner's reasoning against expert reasoning. It trains judgment rather than passive memory.
+
+Product implication: every validated tacit asset should become a scenario drill with expert/novice contrast.
+
+### SECI knowledge conversion
+
+Tacit knowledge is sustained through socialization, externalization, combination, and internalization:
+
+- Socialization: shadowing, observation, stories, mentoring.
+- Externalization: turning cues, exceptions, metaphors, and decisions into artifacts.
+- Combination: linking knowledge to SOPs, systems, roles, training, and governance.
+- Internalization: practice, simulation, drills, teach-back, and cadence.
+
+Product implication: a transfer plan must contain live practice, not just documentation.
+
+### After-action review
+
+AAR asks what was expected, what happened, why it differed, and what should be sustained or changed. It converts experience into learning soon after action.
+
+Product implication: capture should happen near the workflow, after incidents, PRs, customer escalations, launches, and near misses.
+
+### AI-assisted reflective practice
+
+AI can help reconstruct timelines, generate probes, find missing evidence, produce training scenarios, and compare reasoning. AI should not be treated as truth. It must preserve provenance, label assumptions, and request expert validation.
+
+Product implication: the AI prompt generated by Tacit Asset Integration / AI is framed as a cognitive interviewer and governance assistant, not as an oracle.
+
+## UX requirements for a world-class tool
+
+1. Incident-centered: start from a concrete episode.
+2. Cognitively structured: capture cues, anomalies, frames, options, constraints, mental simulation, and novice traps.
+3. Evidence-linked: require logs, screenshots, messages, artifacts, demonstrations, or expert annotations.
+4. Transfer-oriented: generate successor drills and readiness evidence.
+5. Workflow-native: fit into incident review, code review, architecture review, field debriefs, and mentoring.
+6. Psychologically safe: learning over surveillance, blameless framing, redaction, consent boundaries.
+7. Auditable: deterministic scoring, portable JSON, and clear model gaps.
+
+## Current MVP design decisions
 
 - Local-first browser storage to avoid leaking sensitive internal knowledge.
-- Structured asset form tuned to tacit knowledge rather than generic notes.
-- Deterministic risk scoring so teams can trust and audit the output.
-- AI prompt generator so any team can bring the captured asset into ChatGPT, Claude, Gemini, Hermes, or an internal LLM.
-- Portable JSON import/export to support account-free sharing and archival.
+- Deterministic scoring so users can understand and audit the output.
+- No backend and no API keys; the tool works even without an LLM.
+- AI prompt generation for external or internal models while preserving human validation.
+- Thought-process graph to make cognition visible.
+- CDM probe generator for better expert interviews.
+- ShadowBox scenario generator for practice and successor readiness.
+- JSON import/export for archival, sharing, and future integration.
 
 ## References
 
+- Crandall, Klein & Hoffman, Working Minds: A Practitioner's Guide to Cognitive Task Analysis: https://doi.org/10.7551/mitpress/7304.001.0001
+- Klein, Calderwood & MacGregor, Critical Decision Method for Eliciting Knowledge: https://doi.org/10.1109/21.31053
+- Klein, Sources of Power: How People Make Decisions: https://doi.org/10.7551/mitpress/11307.001.0001
+- Zsambok & Klein, Naturalistic Decision Making: https://doi.org/10.4324/9781315806129
+- Hoffman et al., Accelerated Expertise: https://doi.org/10.4324/9780203797327
+- Ericsson et al., The Cambridge Handbook of Expertise and Expert Performance: https://doi.org/10.1017/CBO9780511816796
+- Klein & Borders, The ShadowBox Approach to Cognitive Skills Training: https://doi.org/10.1177/1555343416636515
+- Cooke, Varieties of Knowledge Elicitation Techniques: https://doi.org/10.1006/ijhc.1994.1083
+- Ellis & Davidi, After-Action Reviews: https://doi.org/10.1037/0021-9010.90.5.857
+- Novak & Gowin, Learning How to Learn: https://doi.org/10.1017/CBO9781139173469
+- Darling, Parry & Moore, Learning in the Thick of It: https://hbr.org/2005/07/learning-in-the-thick-of-it
+- Sengers et al., Reflective Design: https://doi.org/10.1145/1094562.1094569
 - Tacit knowledge overview: https://en.wikipedia.org/wiki/Tacit_knowledge
 - Knowledge management overview: https://en.wikipedia.org/wiki/Knowledge_management
-- Tacit knowledge, Nonaka and Takeuchi SECI model and informal knowledge processes: https://doi.org/10.1108/ijotb-09-04-2006-b002
-- Interactive knowledge externalization and combination for SECI model: https://doi.org/10.1145/1298406.1298434
-- Tacit Knowledge in Communities of Practice: https://doi.org/10.4018/978-1-59140-556-6.ch085
-- Institutionalization of informal learning behaviors for effective tacit knowledge management: https://doi.org/10.4018/978-1-5225-2394-9.ch006
-- Mentoring magic: career calling as a catalyst for tacit knowledge transfer: https://doi.org/10.1108/ijmce-07-2023-0066
