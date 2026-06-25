@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tacit Asset Integration / AI</title>
+    <meta name="description" content="A local-first application for capturing, scoring, and sustaining tacit knowledge assets." />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand"><span class="mark">TAI</span><span>Tacit Asset Integration / AI</span></div>
+        <div class="nav-actions">
+          <button id="exportBtn" class="ghost">Export JSON</button>
+          <label class="ghost file-label">Import JSON<input id="importFile" type="file" accept="application/json" /></label>
+        </div>
+      </nav>
+      <section class="hero-grid">
+        <div>
+          <p class="eyebrow">Sustain the knowledge people cannot easily write down.</p>
+          <h1>Turn expert intuition into an operational asset portfolio.</h1>
+          <p class="lede">Capture tacit knowledge, score loss risk, generate transfer plans, and produce AI-ready elicitation prompts before critical know-how walks out the door.</p>
+          <div class="hero-actions">
+            <a href="#capture" class="primary">Capture an asset</a>
+            <a href="#portfolio" class="secondary">View portfolio</a>
+          </div>
+        </div>
+        <aside class="glass hero-card" aria-label="Portfolio summary">
+          <div class="metric"><span id="assetCount">0</span><small>Captured assets</small></div>
+          <div class="metric"><span id="avgRisk">0</span><small>Average risk</small></div>
+          <div class="signal" id="portfolioSignal">No portfolio yet. Capture the first expert asset.</div>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="panel research-panel">
+        <p class="eyebrow">Research-backed operating model</p>
+        <h2>Tacit knowledge survives when it is observed, externalized, practiced, and validated.</h2>
+        <div class="principles">
+          <article><strong>Socialize</strong><span>Shadow work, interview experts, and surface stories that never make it into SOPs.</span></article>
+          <article><strong>Externalize</strong><span>Translate cues, exceptions, judgment calls, and failure patterns into reusable artifacts.</span></article>
+          <article><strong>Integrate</strong><span>Connect captured knowledge to roles, systems, training, successors, and governance.</span></article>
+          <article><strong>Internalize</strong><span>Build simulations, mentoring loops, drills, and review cadences that make knowledge live again.</span></article>
+        </div>
+      </section>
+
+      <section id="capture" class="workspace">
+        <form id="assetForm" class="glass form-card">
+          <div class="section-head">
+            <p class="eyebrow">Capture console</p>
+            <h2>Create a tacit asset</h2>
+          </div>
+          <div class="field-grid">
+            <label>Asset name<input required name="name" placeholder="e.g. Emergency vendor recovery playbook" /></label>
+            <label>Expert / knowledge holder<input required name="expert" placeholder="e.g. Maria, senior ops lead" /></label>
+            <label>Domain<select name="domain"><option>Operations</option><option>Sales</option><option>Engineering</option><option>Customer Success</option><option>Compliance</option><option>Leadership</option><option>Craft / Field Work</option></select></label>
+            <label>Business criticality<select name="criticality"><option value="5">Mission-critical</option><option value="4">High</option><option value="3" selected>Moderate</option><option value="2">Low</option><option value="1">Nice to have</option></select></label>
+            <label>Uniqueness<select name="uniqueness"><option value="5">Only one person knows it</option><option value="4">Two people know it</option><option value="3" selected>Small group knows it</option><option value="2">Several people know it</option><option value="1">Widely known</option></select></label>
+            <label>Exit / attrition exposure<select name="exposure"><option value="5">Immediate risk</option><option value="4">Likely within 12 months</option><option value="3" selected>Possible</option><option value="2">Low</option><option value="1">Very low</option></select></label>
+            <label>Current documentation<select name="documentation"><option value="1">None</option><option value="2" selected>Fragments</option><option value="3">Basic SOP</option><option value="4">Detailed but untested</option><option value="5">Validated and trained</option></select></label>
+            <label>Transfer readiness<select name="readiness"><option value="1">No successor</option><option value="2" selected>Successor identified</option><option value="3">Shadowing started</option><option value="4">Practice underway</option><option value="5">Successor can perform</option></select></label>
+          </div>
+          <label>Situation cues<textarea required name="cues" placeholder="What signals tell the expert that this knowledge is needed?"></textarea></label>
+          <label>Judgment and decisions<textarea required name="judgment" placeholder="What decisions, tradeoffs, shortcuts, or exceptions does the expert make?"></textarea></label>
+          <label>Failure modes<textarea name="failureModes" placeholder="What goes wrong when this knowledge is missing?"></textarea></label>
+          <label>Artifacts and systems<textarea name="artifacts" placeholder="Documents, tools, dashboards, customer/vendor relationships, machines, templates..."></textarea></label>
+          <button class="primary full" type="submit">Analyze and add to portfolio</button>
+        </form>
+
+        <aside class="glass output-card" aria-live="polite">
+          <div class="section-head">
+            <p class="eyebrow">AI sustainment output</p>
+            <h2 id="selectedTitle">Select or create an asset</h2>
+          </div>
+          <div id="analysisOutput" class="analysis-empty">Your risk score, transfer plan, interview prompts, and AI prompt will appear here.</div>
+        </aside>
+      </section>
+
+      <section id="portfolio" class="panel">
+        <div class="section-head row">
+          <div><p class="eyebrow">Portfolio</p><h2>Tacit knowledge assets</h2></div>
+          <button id="clearBtn" class="danger">Clear local portfolio</button>
+        </div>
+        <div id="assetList" class="asset-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built for Tootie Designs as a static, local-first knowledge sustainment application.</span>
+      <a href="./docs/research-brief.md">Research brief</a>
+    </footer>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "tacit-asset-integration-ai",
+  "version": "1.0.0",
+  "description": "Tacit Asset Integration / AI: a local-first application for capturing, scoring, and sustaining tacit knowledge assets.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/tacit-engine.test.mjs",
+    "build": "node scripts/build.mjs",
+    "verify": "npm test && npm run build"
+  },
+  "keywords": ["tacit-knowledge", "knowledge-management", "ai", "organizational-learning", "local-first"],
+  "author": "Tootie Designs",
+  "license": "MIT"
+}
