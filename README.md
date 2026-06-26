@@ -1,21 +1,27 @@
-# Tacit Asset Integration / AI
+# Tacit Knowledge — Military Operations
 
-Tacit Asset Integration / AI is a local-first web application for world-class tacit knowledge thought-process modelling. It is built for the knowledge that experts rarely write down: weak-signal recognition, judgment under ambiguity, rejected options, mental simulation, exception handling, stakeholder sensemaking, and the practical evidence that proves a successor can perform without the expert in the room.
+Tacit Knowledge is a local-first web application for capturing and sustaining the tacit expertise of warfighters and military professionals. It is built for the know-how that leaders rarely write down: weak-signal and threat recognition, judgment under fog and time pressure, rejected courses of action, mental war-gaming, learned exceptions to the SOP, civil/stakeholder sensemaking, and the practical evidence that proves a successor can execute without the SME in the net — before that SME PCSs, ETSs, or rotates out.
 
-The application turns an expert's hard-to-articulate know-how into a practical sustainment portfolio:
+It applies After-Action Review, Cognitive Task Analysis, the Critical Decision Method, Naturalistic / Recognition-Primed Decision Making, and ShadowBox training — methods developed in large part with the U.S. military and emergency responders — as software.
 
-- Capture tacit assets through real incidents instead of generic notes.
-- Score knowledge-loss risk using criticality, concentration, attrition exposure, documentation gap, successor readiness, and cognitive complexity.
-- Generate a cue → anomaly → frame → option → simulation → action → proof thought-process model.
-- Produce Critical Decision Method interview probes that surface expert cognition.
-- Generate ShadowBox-style scenario drills for successor training.
+The application turns hard-won experience into a practical sustainment portfolio:
+
+- Capture tacit assets through real missions instead of generic notes, with classification/handling marking and an OPSEC reminder.
+- Tie each asset to unit, echelon, billet/MOS, commander's intent, and warfighting function.
+- Score knowledge-loss risk using mission criticality, concentration, rotation (PCS/ETS/deployment) exposure, documentation gap, successor readiness, and cognitive complexity.
+- Generate a cue → anomaly → frame → COA → war-game → action → proof thought-process model anchored on commander's intent.
+- Produce Critical Decision Method / AAR interview probes (including METT-TC and intent) that surface expert cognition.
+- Generate ShadowBox drills (rank the COAs, compare to the SME) for successor training.
 - Create transfer roadmaps that move from socialization to externalization to combination to internalization.
-- Produce AI-ready cognitive modelling prompts for ChatGPT, Claude, Gemini, Hermes, or internal LLMs.
+- Track a sustainment lifecycle: revalidation cadence, decay/staleness, a review queue, multiple holders, a validation ledger (STX lane / EXEVAL / brief-back), and a maturity history.
+- Produce handling-aware AI cognitive-modelling prompts for an internal or approved LLM.
 - Save work in browser local storage and export/import portable JSON portfolios.
+
+> **Handling note:** This is an unclassified planning and knowledge-management aid. Mark each asset at its classification, sanitize names/grids/unit detail as required, and follow your unit's OPSEC and information-handling policy. All data stays in the browser; nothing is transmitted.
 
 ## The product thesis
 
-Normal knowledge bases capture what people say the process is. World-class tacit knowledge systems capture how experts actually think when the process is incomplete, misleading, slow, political, risky, or ambiguous.
+Normal knowledge bases capture what the doctrine and the SOP say the process is. A tacit-knowledge system captures how experienced leaders actually think when the plan is incomplete, the picture is misleading, time is short, the situation is ambiguous, and lives and mission are at stake.
 
 The product therefore asks for:
 

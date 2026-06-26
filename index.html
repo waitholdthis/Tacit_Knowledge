@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tacit Asset Integration / AI</title>
-    <meta name="description" content="World-class AI thought-process modelling for tacit knowledge capture, transfer, and validation." />
+    <title>Tacit Knowledge — Military Operations</title>
+    <meta name="description" content="Cognitive task analysis and After-Action Review tooling to capture, transfer, and sustain warfighter tacit expertise before it rotates out." />
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
+    <div id="classBanner" class="class-banner unclassified" role="note">UNCLASSIFIED</div>
     <div class="orb orb-a"></div>
     <div class="orb orb-b"></div>
     <div class="orb orb-c"></div>
     <header class="hero">
       <nav class="nav">
-        <div class="brand"><span class="mark">TAI</span><span>Tacit Asset Integration / AI</span></div>
+        <div class="brand"><span class="mark">TK</span><span>Tacit Knowledge — Military Operations</span></div>
         <div class="nav-actions">
           <button id="exportBtn" class="ghost">Export JSON</button>
           <label class="ghost file-label">Import JSON<input id="importFile" type="file" accept="application/json" /></label>
@@ -21,9 +22,9 @@
       </nav>
       <section class="hero-grid">
         <div>
-          <p class="eyebrow">Cognitive task analysis for critical human expertise</p>
-          <h1>Preserve expert judgment as a living operating asset.</h1>
-          <p class="lede">Tacit Asset Integration / AI converts high-value experience into auditable thought models, decision probes, transfer roadmaps, and successor-readiness drills — without sending sensitive knowledge to a backend.</p>
+          <p class="eyebrow">Cognitive task analysis &amp; lessons learned for the warfighter</p>
+          <h1>Capture warfighter judgment before it PCSs, ETSs, or rotates out.</h1>
+          <p class="lede">Tacit Knowledge converts hard-won combat and garrison experience into auditable thought models, CDM probes, transfer roadmaps, and successor-readiness drills — local-first, OPSEC-aware, and never sent to a backend.</p>
           <div class="hero-actions">
             <a href="#capture" class="primary">Model an expert asset</a>
             <a href="#portfolio" class="secondary">Open portfolio</a>
@@ -33,6 +34,7 @@
           <div class="metric"><span id="assetCount">0</span><small>Captured assets</small></div>
           <div class="metric"><span id="avgRisk">0</span><small>Average risk</small></div>
           <div class="metric"><span id="avgModel">0%</span><small>Model completeness</small></div>
+          <div class="metric"><span id="dueReview">0</span><small>Due for review</small></div>
           <div class="signal" id="portfolioSignal">No portfolio yet. Capture the first expert asset.</div>
         </aside>
       </section>
@@ -41,43 +43,54 @@
     <main>
       <section class="panel research-panel">
         <p class="eyebrow">Tacit knowledge operating model</p>
-        <h2>Move beyond static documentation. Capture the way experts notice, frame, simulate, choose, and validate under pressure.</h2>
+        <h2>Move beyond SOPs and slide decks. Capture how leaders notice, frame, war-game, decide, and validate under fire.</h2>
         <div class="principles">
-          <article><strong>CTA / CDM</strong><span>Rebuild real episodes, decision points, cues, anomalies, and expert-novice deltas.</span></article>
-          <article><strong>NDM</strong><span>Model recognition-primed decisions under time pressure, ambiguity, shifting goals, and incomplete evidence.</span></article>
-          <article><strong>ShadowBox</strong><span>Train successors by comparing their option rankings against expert reasoning and missed cues.</span></article>
-          <article><strong>Governance</strong><span>Preserve provenance, human validation, redaction, consent, and learning-over-surveillance norms.</span></article>
+          <article><strong>CTA / CDM</strong><span>Rebuild real missions, decision points, cues, anomalies, and expert-novice deltas.</span></article>
+          <article><strong>NDM / RPD</strong><span>Model recognition-primed decisions under time pressure, fog, shifting intent, and incomplete reporting.</span></article>
+          <article><strong>ShadowBox</strong><span>Train successors by comparing their COA rankings against SME reasoning and missed cues.</span></article>
+          <article><strong>AAR &amp; OPSEC</strong><span>Preserve provenance and human validation; mark classification, observe OPSEC, learn over surveillance.</span></article>
         </div>
       </section>
 
       <section id="capture" class="workspace">
         <form id="assetForm" class="glass form-card">
-          <div class="section-head">
-            <p class="eyebrow">Cognitive capture console</p>
-            <h2>Create a tacit thought model</h2>
+          <div class="section-head row">
+            <div>
+              <p class="eyebrow">Cognitive capture console</p>
+              <h2 id="formTitle">Create a tacit thought model</h2>
+            </div>
+            <button type="button" id="cancelEditBtn" class="ghost" hidden>Cancel edit</button>
           </div>
+          <input type="hidden" name="id" />
           <div class="field-grid">
-            <label>Asset name<input required name="name" placeholder="e.g. Emergency vendor recovery judgment" /></label>
-            <label>Expert / knowledge holder<input required name="expert" placeholder="e.g. Maria, senior ops lead" /></label>
-            <label>Domain<select name="domain"><option>Operations</option><option>Sales</option><option>Engineering</option><option>Customer Success</option><option>Compliance</option><option>Leadership</option><option>Craft / Field Work</option></select></label>
-            <label>Business criticality<select name="criticality"><option value="5">Mission-critical</option><option value="4">High</option><option value="3" selected>Moderate</option><option value="2">Low</option><option value="1">Nice to have</option></select></label>
-            <label>Knowledge concentration<select name="uniqueness"><option value="5">Only one person knows it</option><option value="4">Two people know it</option><option value="3" selected>Small group knows it</option><option value="2">Several people know it</option><option value="1">Widely known</option></select></label>
-            <label>Exit / attrition exposure<select name="exposure"><option value="5">Immediate risk</option><option value="4">Likely within 12 months</option><option value="3" selected>Possible</option><option value="2">Low</option><option value="1">Very low</option></select></label>
-            <label>Current documentation<select name="documentation"><option value="1">None</option><option value="2" selected>Fragments</option><option value="3">Basic SOP</option><option value="4">Detailed but untested</option><option value="5">Validated and trained</option></select></label>
-            <label>Transfer readiness<select name="readiness"><option value="1">No successor</option><option value="2" selected>Successor identified</option><option value="3">Shadowing started</option><option value="4">Practice underway</option><option value="5">Successor can perform</option></select></label>
+            <label>Asset name<input required name="name" placeholder="e.g. Reading IED emplacement indicators on route clearance" /></label>
+            <label>Primary expert<input required name="expert" placeholder="e.g. SFC Reyes, senior route-clearance NCO" /></label>
+            <label>Classification / handling<select name="classification"><option selected>UNCLASSIFIED</option><option>CUI</option><option>CONFIDENTIAL</option><option>SECRET</option><option>TOP SECRET</option></select></label>
+            <label>Warfighting function / domain<select name="domain"><option>Command &amp; Control</option><option>Intelligence / ISR</option><option>Movement &amp; Maneuver</option><option>Fires</option><option>Sustainment / Logistics</option><option>Protection</option><option>Signal / Cyber</option><option>Aviation</option><option>Maintenance</option><option>Medical</option><option>EOD</option><option>Engineering</option></select></label>
+            <label>Unit<input name="unit" placeholder="e.g. 2-7 CAV, A Co" /></label>
+            <label>Echelon<select name="echelon"><option value="">—</option><option>Team / Crew</option><option>Squad</option><option>Section</option><option>Platoon</option><option>Company / Battery / Troop</option><option>Battalion / Squadron</option><option>Brigade / Regiment</option><option>Division</option><option>Corps</option><option>Joint / Theater</option></select></label>
+            <label>Billet / MOS<input name="billet" placeholder="e.g. 12B, Plt Sgt" /></label>
+            <label>Mission criticality<select name="criticality"><option value="5">Mission-essential</option><option value="4">High</option><option value="3" selected>Moderate</option><option value="2">Low</option><option value="1">Supporting</option></select></label>
+            <label>Knowledge concentration<select name="uniqueness"><option value="5">Only one person knows it</option><option value="4">Two people know it</option><option value="3" selected>Small team knows it</option><option value="2">Several know it</option><option value="1">Widely known</option></select></label>
+            <label>Rotation exposure (PCS/ETS/deploy)<select name="exposure"><option value="5">Imminent (PCS/ETS &lt; 90 days)</option><option value="4">Likely within 12 months</option><option value="3" selected>Possible this cycle</option><option value="2">Low</option><option value="1">Very low</option></select></label>
+            <label>Current documentation<select name="documentation"><option value="1">None</option><option value="2" selected>Fragments / tribal</option><option value="3">Basic SOP / TACSOP</option><option value="4">Detailed but uncertified</option><option value="5">Validated &amp; trained</option></select></label>
+            <label>Transfer readiness<select name="readiness"><option value="1">No successor</option><option value="2" selected>Successor identified</option><option value="3">Shadowing started</option><option value="4">Reps underway</option><option value="5">Successor certified</option></select></label>
           </div>
-          <label>Critical incident / episode<textarea name="incident" placeholder="Describe a real event where this expertise mattered. CTA starts with an episode, not generic documentation."></textarea></label>
-          <label>Cues noticed<textarea required name="cues" placeholder="What signals did the expert notice before the answer was obvious?"></textarea></label>
-          <label>Anomaly / weak signals<textarea name="anomalySignals" placeholder="What felt off, contradicted the SOP, or mattered despite incomplete evidence?"></textarea></label>
-          <label>Judgment and action<textarea required name="judgment" placeholder="What did the expert decide or do? What heuristic, pattern, or exception guided the move?"></textarea></label>
-          <label>Alternatives rejected<textarea name="alternatives" placeholder="What options were considered and rejected? Why?"></textarea></label>
-          <label>Constraints<textarea name="constraints" placeholder="Time, safety, trust, customer, compliance, political, tooling, money, or operational constraints."></textarea></label>
-          <label>Mental simulation<textarea name="mentalSimulation" placeholder="What did the expert imagine would happen next before acting?"></textarea></label>
-          <label>Novice trap<textarea name="noviceTrap" placeholder="What would a competent newcomer likely miss or over-trust?"></textarea></label>
-          <label>Turning point<textarea name="turningPoint" placeholder="When did the expert's frame of the situation change?"></textarea></label>
-          <label>Failure modes<textarea name="failureModes" placeholder="What goes wrong when this knowledge is missing?"></textarea></label>
-          <label>Artifacts and evidence<textarea name="artifacts" placeholder="Logs, dashboards, screenshots, diagrams, templates, chat notes, PRs, vendor/customer records..."></textarea></label>
-          <label>Validation evidence<textarea name="validationEvidence" placeholder="How will you prove a successor can perform without the expert present?"></textarea></label>
+          <label>Knowledge holders<textarea name="holders" placeholder="One per line. Optional role after &quot;—&quot;, e.g.&#10;Maria — senior ops lead&#10;David — successor in training"></textarea><small class="hint">More than one holder removes the single-point-of-failure. The first line is treated as the primary expert.</small></label>
+          <label>Related assets<select name="links" id="linksSelect" multiple size="3"></select><small class="hint">Link TTPs and decisions that reference each other (Ctrl/Cmd-click to multi-select).</small></label>
+          <label>Commander's intent<textarea name="commandersIntent" placeholder="Purpose, key tasks, and end state that framed this decision."></textarea></label>
+          <label>Mission / incident<textarea name="incident" placeholder="Describe a real mission or event where this expertise mattered. CTA starts with an episode, not a checklist."></textarea><small class="hint">Keep entries at the marked classification. Sanitize names, grids, and unit detail as required by OPSEC.</small></label>
+          <label>Cues noticed<textarea required name="cues" placeholder="What indicators did the expert read before the picture was obvious?"></textarea></label>
+          <label>Anomaly / weak signals<textarea name="anomalySignals" placeholder="What felt off, contradicted the COP/SITREP, or mattered despite thin reporting?"></textarea></label>
+          <label>Judgment and action<textarea required name="judgment" placeholder="What did the expert decide or do? What heuristic, pattern, or learned exception guided the move?"></textarea></label>
+          <label>COAs rejected<textarea name="alternatives" placeholder="What courses of action were considered and rejected? Why?"></textarea></label>
+          <label>Constraints (METT-TC)<textarea name="constraints" placeholder="Mission, enemy, terrain &amp; weather, troops, time available, civil considerations; plus ROE, sustainment, comms."></textarea></label>
+          <label>Mental simulation / war-game<textarea name="mentalSimulation" placeholder="What did the expert war-game would happen next before acting?"></textarea></label>
+          <label>Novice trap<textarea name="noviceTrap" placeholder="What would a competent but green leader likely miss or over-trust?"></textarea></label>
+          <label>Turning point<textarea name="turningPoint" placeholder="When did the expert's read of the situation change?"></textarea></label>
+          <label>Failure modes<textarea name="failureModes" placeholder="What goes wrong — to the mission and to Soldiers — when this knowledge is missing?"></textarea></label>
+          <label>Artifacts and evidence<textarea name="artifacts" placeholder="OPORD/FRAGO refs, overlays, imagery, storyboards, AAR notes, logs, range cards..."></textarea></label>
+          <label>Validation evidence<textarea name="validationEvidence" placeholder="How will you prove a successor can execute without the expert — STX lane, EXEVAL, live performance?"></textarea></label>
           <button class="primary full" type="submit">Generate thought model</button>
         </form>
 
@@ -91,23 +104,26 @@
             <button type="button" data-lens="probes">CDM probes</button>
             <button type="button" data-lens="transfer">Transfer</button>
             <button type="button" data-lens="shadowbox">ShadowBox</button>
+            <button type="button" data-lens="sustainment">Sustainment</button>
+            <button type="button" data-lens="validation">Validation</button>
             <button type="button" data-lens="prompt">AI prompt</button>
           </div>
-          <div id="analysisOutput" class="analysis-empty">Your risk score, thought model, transfer plan, ShadowBox scenario, and AI prompt will appear here.</div>
+          <div id="analysisOutput" class="analysis-empty">Your knowledge-loss risk, thought model, CDM probes, transfer plan, ShadowBox drill, sustainment status, and AI prompt will appear here.</div>
         </aside>
       </section>
 
       <section id="portfolio" class="panel">
         <div class="section-head row">
           <div><p class="eyebrow">Portfolio intelligence</p><h2>Tacit knowledge assets</h2></div>
-          <button id="clearBtn" class="danger">Clear local portfolio</button>
+          <button id="clearBtn" class="danger">Purge local portfolio</button>
         </div>
+        <div id="reviewQueue" class="review-queue" hidden></div>
         <div id="assetList" class="asset-list"></div>
       </section>
     </main>
 
     <footer>
-      <span>Static, local-first tacit thought-process modelling for sensitive organizational expertise.</span>
+      <span>Static, local-first cognitive modelling for warfighter expertise. No backend, no telemetry. Mark classification and follow your unit's OPSEC and information-handling policy.</span>
       <a href="./docs/research-brief.md">Research brief</a>
     </footer>
     <script type="module" src="./src/app.js"></script>
